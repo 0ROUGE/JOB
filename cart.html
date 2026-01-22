@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLESTREET | Cart</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{
+    --black:#0b0b0b;
+    --white:#ffffff;
+    --brown:#6f4e37;
+}
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:var(--black);
+    color:var(--white);
+}
+header{
+    position:sticky;
+    top:0;
+    background:rgba(11,11,11,0.95);
+    border-bottom:1px solid var(--brown);
+    z-index:1000;
+}
+.navbar{
+    padding:1rem 2rem;
+}
+.navbar-brand{
+    font-weight:900;
+    font-size:1.5rem;
+    color:var(--white);
+}
+.navbar-brand span{color:var(--brown)}
+.nav-link{
+    color:var(--white);
+    margin:0 0.7rem;
+    cursor:pointer;
+}
+.nav-link:hover{color:var(--brown)}
+.cart-badge{
+    background:var(--brown);
+    color:var(--white);
+    font-size:0.7rem;
+    border-radius:50%;
+    padding:2px 6px;
+    position:absolute;
+    top:0;
+    right:-8px;
+}
+.cart-container{
+    padding:3rem 5%;
+}
+.cart-item{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    background:#111;
+    padding:1rem;
+    border-radius:12px;
+    margin-bottom:1rem;
+}
+.cart-item img{
+    width:120px;
+    border-radius:12px;
+    margin-right:1rem;
+}
+.item-info{
+    flex:1;
+}
+.item-info h5{
+    color:var(--brown);
+    margin-bottom:0.3rem;
+}
+.item-info p{
+    margin-bottom:0.3rem;
+    opacity:0.9;
+}
+.qty-btn{
+    background:var(--brown);
+    border:none;
+    color:var(--white);
+    font-weight:bold;
+    padding:0.3rem 0.7rem;
+    cursor:pointer;
+    border-radius:8px;
+    margin:0 0.3rem;
+}
+.remove-btn{
+    background:#800000;
+    border:none;
+    color:var(--white);
+    padding:0.3rem 0.7rem;
+    border-radius:8px;
+    cursor:pointer;
+    margin-left:1rem;
+}
+.cart-summary{
+    margin-top:2rem;
+    text-align:right;
+    font-size:1.2rem;
+}
+.checkout-btn{
+    background:var(--brown);
+    color:var(--white);
+    border:none;
+    padding:0.5rem 1rem;
+    border-radius:30px;
+    cursor:pointer;
+    margin-top:1rem;
+}
+.checkout-btn:hover{background:#523826;}
+footer{
+    background:var(--black);
+    color:var(--white);
+    padding:2rem 5%;
+    text-align:center;
+    border-top:1px solid #333;
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="navbar navbar-expand-lg">
+<a class="navbar-brand" href="index.html">SOLE<span>STREET</span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+<li class="nav-item"><a class="nav-link" href="cart.html">Cart <span class="cart-badge" id="cartCount">0</span></a></li>
+<li class="nav-item"><a class="nav-link" href="checkout.html">Account</a></li>
+</ul>
+</div>
+</nav>
+</header>
+
+<div class="cart-container" id="cartContainer">
+<!-- Cart items will be rendered here dynamically -->
+</div>
+
+<div class="cart-summary" id="cartSummary">
+Subtotal: <span id="subtotal">0</span> ksh
+<br>
+<button class="checkout-btn" onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
+</div>
+
+<footer>
+<p>© <span id="year"></span> SOLESTREET • Streetwear & Sneakers</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+
+// Product data
+const products=[
+  {id:1,name:"Nike Air Max",price:3200,img:"Nike2.jpeg"},
+  {id:2,name:"Nike Zoom",price:3200,img:"Nike4.jpeg"},
+  {id:3,name:"Adidas Runner",price:3000,img:"Adidas.jpeg"},
+  {id:4,name:"Adidas Ultra",price:3000,img:"Adidas1.jpeg"},
+  {id:5,name:"Timberland Classic",price:3800,img:"TIMBERLAND.jpeg"},
+  {id:6,name:"Timberland Rugged",price:3800,img:"WhatsApp Image 2026-01-15 at 9.07.58 PM.jpeg"},
+  {id:7,name:"Clarks Desert Boot",price:3000,img:"Clarks.jpeg"},
+  {id:8,name:"Clarks Wallabee",price:3000,img:"Clarks1.jpeg"},
+  {id:9,name:"Converse Leather",price:2500,img:"Converse.jpeg"}
+];
+
+// Load cart
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const cartContainer = document.getElementById("cartContainer");
+const cartCount = document.getElementById("cartCount");
+const subtotalEl = document.getElementById("subtotal");
+
+function renderCart(){
+    cartContainer.innerHTML="";
+    let subtotal=0;
+    if(cart.length===0){
+        cartContainer.innerHTML="<p>Your cart is empty.</p>";
+        subtotalEl.textContent="0";
+        cartCount.textContent=0;
+        return;
+    }
+    cart.forEach(item=>{
+        const product = products.find(p=>p.id===item.id);
+        const itemTotal = product.price*item.qty;
+        subtotal += itemTotal;
+        const div = document.createElement("div");
+        div.className="cart-item";
+        div.innerHTML=`
+        <img src="${product.img}" alt="${product.name}">
+        <div class="item-info">
+            <h5>${product.name}</h5>
+            <p>Price: ${product.price} ksh</p>
+            <p>Quantity: <button class="qty-btn" data-action="minus" data-id="${item.id}">-</button> ${item.qty} <button class="qty-btn" data-action="plus" data-id="${item.id}">+</button></p>
+            <button class="remove-btn" data-id="${item.id}">Remove</button>
+        </div>
+        `;
+        cartContainer.appendChild(div);
+    });
+    subtotalEl.textContent=subtotal;
+    cartCount.textContent=cart.reduce((a,b)=>a+b.qty,0);
+}
+
+cartContainer.addEventListener("click",function(e){
+    const id = parseInt(e.target.getAttribute("data-id"));
+    if(e.target.dataset.action==="plus"){
+        const item = cart.find(i=>i.id===id);
+        item.qty++;
+        localStorage.setItem("cart",JSON.stringify(cart));
+        renderCart();
+    }
+    if(e.target.dataset.action==="minus"){
+        const item = cart.find(i=>i.id===id);
+        if(item.qty>1){item.qty--;}
+        localStorage.setItem("cart",JSON.stringify(cart));
+        renderCart();
+    }
+    if(e.target.classList.contains("remove-btn")){
+        cart = cart.filter(i=>i.id!==id);
+        localStorage.setItem("cart",JSON.stringify(cart));
+        renderCart();
+    }
+});
+
+renderCart();
+</script>
+</body>
+</html>

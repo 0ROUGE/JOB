@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLESTREET | Checkout</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{
+    --black:#0b0b0b;
+    --white:#ffffff;
+    --brown:#6f4e37;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:var(--black);
+    color:var(--white);
+}
+
+header{
+    position:sticky;
+    top:0;
+    background:rgba(11,11,11,0.95);
+    border-bottom:1px solid var(--brown);
+    z-index:1000;
+}
+
+.navbar{
+    padding:1rem 2rem;
+}
+
+.navbar-brand{
+    font-weight:900;
+    font-size:1.5rem;
+    color:var(--white);
+}
+
+.navbar-brand span{color:var(--brown)}
+
+.nav-link{
+    color:var(--white);
+    margin:0 0.7rem;
+    cursor:pointer;
+}
+
+.nav-link:hover{color:var(--brown)}
+
+.cart-badge{
+    background:var(--brown);
+    color:var(--white);
+    font-size:0.7rem;
+    border-radius:50%;
+    padding:2px 6px;
+    position:absolute;
+    top:0;
+    right:-8px;
+}
+
+.checkout-page{
+    padding:3rem 5%;
+    max-width:900px;
+    margin:auto;
+}
+
+.checkout-page h2{
+    color:var(--brown);
+    margin-bottom:1rem;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+}
+
+input, select{
+    padding:0.5rem 1rem;
+    border-radius:8px;
+    border:1px solid #444;
+    background:#111;
+    color:#fff;
+}
+
+input:focus, select:focus{
+    outline:none;
+    border-color:var(--brown);
+}
+
+button{
+    background:var(--brown);
+    color:var(--white);
+    border:none;
+    border-radius:30px;
+    padding:0.8rem 2rem;
+    font-weight:700;
+    cursor:pointer;
+}
+
+button:hover{background:#523826;}
+
+.order-summary{
+    margin-top:2rem;
+    border-top:1px solid #444;
+    padding-top:1rem;
+}
+
+footer{
+    background:var(--black);
+    color:var(--white);
+    padding:2rem 5%;
+    text-align:center;
+    border-top:1px solid #333;
+}
+
+.footer-links a{
+    margin:0 0.8rem;
+    color:var(--white);
+    text-decoration:none;
+    cursor:pointer;
+}
+
+.footer-links a:hover{color:var(--brown)}
+
+.social-icons a img{
+    width:28px;
+    height:28px;
+    filter:brightness(0) invert(1);
+    opacity:0.9;
+    margin:0 0.3rem;
+}
+
+.social-icons a:hover img{
+    filter:brightness(0) invert(78%) sepia(98%) saturate(1200%) hue-rotate(10deg);
+}
+
+@media(max-width:600px){
+    form{gap:0.8rem;}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="navbar navbar-expand-lg">
+<a class="navbar-brand" href="index.html">SOLE<span>STREET</span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+<li class="nav-item"><a class="nav-link" href="product.html">Product</a></li>
+<li class="nav-item"><a class="nav-link" href="cart.html">Cart <span class="cart-badge" id="cartCount">0</span></a></li>
+<li class="nav-item"><a class="nav-link" href="checkout.html">Account</a></li>
+</ul>
+</div>
+</nav>
+</header>
+
+<div class="checkout-page">
+<h2>Billing & Shipping</h2>
+<form id="checkoutForm">
+<input type="text" placeholder="Full Name" id="fullName" required>
+<input type="email" placeholder="Email" id="email" required>
+<input type="tel" placeholder="Phone Number" id="phone" required>
+<input type="text" placeholder="Address" id="address" required>
+<input type="text" placeholder="City" id="city" required>
+<input type="text" placeholder="State / Province" id="state" required>
+<input type="text" placeholder="ZIP / Postal Code" id="zip" required>
+<select id="payment" required>
+<option value="">Select Payment Method</option>
+<option value="card">Credit / Debit Card</option>
+<option value="paypal">PayPal</option>
+<option value="cod">Cash on Delivery</option>
+</select>
+<button type="submit">Place Order</button>
+</form>
+
+<div class="order-summary" id="orderSummary"></div>
+</div>
+
+<footer>
+<div class="footer-links mb-2">
+<a data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a>
+<a data-bs-toggle="modal" data-bs-target="#termsModal">Terms of Service</a>
+<a data-bs-toggle="modal" data-bs-target="#shippingModal">Shipping & Returns</a>
+<a data-bs-toggle="modal" data-bs-target="#contactModal">Contact Us</a>
+</div>
+
+<div class="social-icons mb-2">
+<a href="#"><img src="https://simpleicons.org/icons/instagram.svg" alt="Instagram"></a>
+<a href="#"><img src="https://simpleicons.org/icons/facebook.svg" alt="Facebook"></a>
+<a href="#"><img src="https://simpleicons.org/icons/whatsapp.svg" alt="WhatsApp"></a>
+</div>
+
+<p>© <span id="year"></span> SOLESTREET • Streetwear & Sneakers</p>
+</footer>
+
+<!-- Modals -->
+<div class="modal fade" id="privacyModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content bg-dark text-white">
+<div class="modal-header">
+<h5 class="modal-title">Privacy Policy</h5>
+<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body"><p>All data stays secure and private.</p></div>
+</div>
+</div>
+</div>
+
+<div class="modal fade" id="termsModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content bg-dark text-white">
+<div class="modal-header">
+<h5 class="modal-title">Terms of Service</h5>
+<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body"><p>By using this site, you agree to our streetwear sneaker policies.</p></div>
+</div>
+</div>
+</div>
+
+<div class="modal fade" id="shippingModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content bg-dark text-white">
+<div class="modal-header">
+<h5 class="modal-title">Shipping & Returns</h5>
+<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body"><p>Fast shipping worldwide. Returns accepted within 14 days.</p></div>
+</div>
+</div>
+</div>
+
+<div class="modal fade" id="contactModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content bg-dark text-white">
+<div class="modal-header">
+<h5 class="modal-title">Contact Us</h5>
+<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body"><p>Email: support@solestreet.com<br>WhatsApp: +123456789</p></div>
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const products=[
+{id:1,name:"Shadow Runner",price:120},
+{id:2,name:"Urban Boots",price:150},
+{id:3,name:"Slide Easy",price:60},
+{id:4,name:"Street Runner",price:130}
+];
+
+const cart=JSON.parse(localStorage.getItem("cart"))||[];
+document.getElementById("cartCount").textContent=cart.length;
+
+const orderSummary=document.getElementById("orderSummary");
+if(cart.length===0) orderSummary.innerHTML="<p>No items in your cart.</p>";
+else{
+    let subtotal=0;
+    cart.forEach(item=>{
+        const p=products.find(prod=>prod.id===item.id);
+        subtotal+=p.price*item.qty;
+        orderSummary.innerHTML+=`<p>${p.name} x ${item.qty} = $${p.price*item.qty}</p>`;
+    });
+    orderSummary.innerHTML+=`<p><strong>Subtotal: $${subtotal}</strong></p>`;
+}
+
+document.getElementById("checkoutForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    const name=document.getElementById("fullName").value.trim();
+    const email=document.getElementById("email").value.trim();
+    const phone=document.getElementById("phone").value.trim();
+    const address=document.getElementById("address").value.trim();
+    const city=document.getElementById("city").value.trim();
+    const state=document.getElementById("state").value.trim();
+    const zip=document.getElementById("zip").value.trim();
+    const payment=document.getElementById("payment").value;
+
+    if(!name||!email||!phone||!address||!city||!state||!zip||!payment){
+        alert("Please fill all fields correctly.");
+        return;
+    }
+    if(!/^\S+@\S+\.\S+$/.test(email)){alert("Invalid email"); return;}
+    if(!/^\d{7,15}$/.test(phone)){alert("Invalid phone number"); return;}
+
+    alert("Order placed successfully! Thank you for shopping with SOLESTREET.");
+    localStorage.removeItem("cart");
+    document.getElementById("cartCount").textContent=0;
+    window.location.href="index.html";
+});
+</script>
+</body>
+</html>
